@@ -1,65 +1,169 @@
-# Expense Tracker - Educational Portfolio Project
+# 📒 Ledgerly
 
-A beautiful, completely offline Expense Tracker built with Flutter.
+A modern **offline-first Expense Tracker** built with **Flutter**, following **Feature-First Clean Architecture** with **Provider** for state management and **Hive** for local storage.
 
-## 🎓 About This Project
+Designed with a strong focus on clean code, maintainability, performance, and readability.
 
-This project was explicitly designed as a **Learning Resource** for junior Flutter developers. It demonstrates how to build a production-quality application using **Feature-first Clean Architecture** without relying on complex backends or unnecessary abstractions.
+---
 
-Every file and function is heavily commented to explain *why* certain architectural choices were made. The goal is clarity, maintainability, and learning.
+## ✨ Features
+
+- 💰 Track Income & Expenses
+- 📊 Dashboard Overview
+- 📈 Monthly & Weekly Analytics
+- 🥧 Pie & Bar Charts
+- 🗂 Custom Categories
+- ✏️ Edit Transactions
+- 🗑 Delete Transactions
+- 🔍 Search Transactions
+- 📅 Date Filters
+- ❤️ Favorite Transactions
+- 📝 Notes
+- 💵 Currency Selection
+- 📂 Export to CSV
+- 📥 Import from CSV
+- ⚙️ Settings
+- 🎨 Material 3 Design
+- 📱 Responsive UI
+- 💾 Offline Storage with Hive
+
+---
 
 ## 🏗 Architecture
 
-This app uses **Feature-first Clean Architecture**:
-- **Domain Layer:** Pure Dart entities and interfaces (`expense.dart`, `expense_repository_interface.dart`). Independent of any frameworks.
-- **Data Layer:** Hive database implementation (`expense_model.dart`, `expense_repository_impl.dart`).
-- **Presentation Layer:** State management (`expense_provider.dart`) and UI (`dashboard_screen.dart`).
+This project follows a **Feature-First Clean Architecture**.
 
-### Folder Structure
-```
+```text
 lib/
-├── core/             # Shared constants, themes, utilities, and routing
+│
+├── core/
 ├── features/
-│   └── expense/      # The primary feature module
-│       ├── data/     # Hive models and local DB repository
-│       ├── domain/   # Pure entities and repository interfaces
-│       └── presentation/ # UI Screens, Widgets, and Providers
-├── shared/           # Reusable widgets (CustomButton, CustomTextField)
-└── main.dart         # App entry point & Dependency Injection
+│   └── expense/
+│       ├── presentation/
+│       ├── providers/
+│       ├── repository/
+│       ├── services/
+│       ├── models/
+│       └── widgets/
+│
+├── shared/
+├── theme/
+├── utils/
+└── main.dart
 ```
 
-## 📦 Packages Used
+The project separates:
 
-| Package | Purpose | Why it was chosen |
-|---------|---------|-------------------|
-| `provider` | State Management | The most beginner-friendly and officially recommended approach for simple state. |
-| `hive` & `hive_flutter` | Offline Storage | Incredibly fast, lightweight NoSQL database that works perfectly completely offline. |
-| `fl_chart` | Data Visualization | A highly customizable and robust charting library for the statistics screen. |
-| `intl` | Formatting | Standard library for correctly formatting currency and dates. |
-| `uuid` | Unique IDs | Generates unique IDs for transactions entirely offline. |
+- UI
+- Business Logic
+- Data Layer
+- Models
+- State Management
 
-## 🎨 UI/UX Design
+to keep the codebase clean and maintainable.
 
-The UI is built with modern **Material 3** principles:
-- **Clean White Theme**: No unnecessary gradients or clutter.
-- **8-Point Grid System**: Paddings and margins use a strict spacing system defined in `AppSpacing` (8, 16, 24, 32).
-- **Small Widgets**: No 500-line "god widgets". Complex screens are broken down into small, single-responsibility files (e.g., `expense_summary_card.dart`).
+---
 
-## 🚀 How to Run
+## 🛠 Tech Stack
 
-1. Clone the repository.
-2. Ensure you have Flutter installed (latest stable version).
-3. Run `flutter pub get` to fetch dependencies.
-4. Run `dart run build_runner build --delete-conflicting-outputs` to generate Hive adapters.
-5. Run the app on an iOS simulator, Android emulator, or real device using `flutter run`.
+| Technology | Usage |
+|------------|-------|
+| Flutter | UI Framework |
+| Provider | State Management |
+| Hive | Local Database |
+| Material 3 | UI Design |
+| intl | Date & Currency Formatting |
+| fl_chart | Charts |
+| uuid | Unique IDs |
 
-## 💡 Learning Notes for Beginners
-- Notice how `CategoryProvider` and `ExpenseProvider` only interact with the `ExpenseRepositoryInterface`, not the concrete Hive implementation. This is **Dependency Inversion**.
-- Observe how we use `Consumer` and `context.watch()` in the UI to precisely rebuild only the widgets that need to change.
-- Look at `app_theme.dart` to see how we centralize color and text styling so we rarely have to hardcode `TextStyle` in our UI widgets.
+---
 
-## 🔮 Future Improvements
-- [ ] Implement Search & Date Filtering on the History screen.
-- [ ] Add the ability to edit and create completely Custom Categories.
-- [ ] Implement CSV Export/Import for data backup.
-- [ ] Add Dark Mode support (Colors are already structured to support this easily).
+## 📱 Screens
+
+- Dashboard
+- Transactions
+- Add Expense
+- Statistics
+- Categories
+- Settings
+
+---
+
+## 📸 Screenshots
+
+> Screenshots will be added soon.
+
+| Home | Statistics |
+|------|------------|
+| ![](assets/screenshots/home.png) | ![](assets/screenshots/stats.png) |
+
+| Add Expense | Settings |
+|------------|----------|
+| ![](assets/screenshots/add.png) | ![](assets/screenshots/settings.png) |
+
+---
+
+## 🚀 Getting Started
+
+Clone the repository
+
+```bash
+git clone https://github.com/usamaktkdev/Ledgerly.git
+```
+
+Install dependencies
+
+```bash
+flutter pub get
+```
+
+Run the application
+
+```bash
+flutter run
+```
+
+---
+
+## 🎯 Project Goals
+
+This project was built to:
+
+- Practice Flutter architecture
+- Improve clean coding skills
+- Learn Provider state management
+- Explore offline-first applications
+- Build a production-style Flutter application
+
+---
+
+## 📚 Learning Focus
+
+Every major class and function contains comments explaining:
+
+- Why it exists
+- What it does
+- When it is used
+- Why a specific approach was chosen
+
+This repository is intentionally written to be educational.
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are always welcome.
+
+Feel free to fork the repository and submit a Pull Request.
+
+---
+
+## 👨‍💻 Author
+
+**Usama Khattak**
+
+Flutter Developer
+
+GitHub: https://github.com/usamaktkdev
+
+LinkedIn: https://linkedin.com/in/usamaktkdev
